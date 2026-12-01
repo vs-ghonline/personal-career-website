@@ -78,7 +78,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .accent{color:var(--accent-deep);font-style:italic}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);line-height:1.4}
 .container{max-width:1200px;margin:0 auto;padding:0 32px}
-section{padding:96px 0}
+section{padding:72px 0}
+#about{padding-top:56px}
 h2{font-size:clamp(30px,4vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.04em;max-width:760px}
 .section-head{margin-bottom:48px}
 .section-head .eyebrow{margin-bottom:12px}
@@ -104,7 +105,7 @@ h2{font-size:clamp(30px,4vw,36px);font-weight:800;line-height:1.1;letter-spacing
 .nav-menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero{position:relative;overflow:hidden;padding:56px 0 16px}
 .hero::before{content:"";position:absolute;top:-220px;right:-200px;width:720px;height:620px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,var(--glow),rgba(253,233,207,.5) 45%,transparent)}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,580px) minmax(0,420px);justify-content:space-between;align-items:start;gap:56px}
 .hero .eyebrow{font-size:15px;margin-bottom:20px}
@@ -135,6 +136,11 @@ h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-
 /* About */
 .about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px;align-items:start}
 .about-text p{margin-bottom:18px;font-size:17px}
+.hl-low{background-position:0 100%;padding-bottom:.2em}
+.about-text strong{color:var(--ink);font-weight:700}
+.about-list{list-style:none;margin:0 0 22px;padding:0;font-size:17px}
+.about-list li{position:relative;padding-left:22px;margin-bottom:8px}
+.about-list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .about-text p:first-child{font-size:20px;line-height:1.55;color:var(--ink)}
 .principles{border-top:1px solid var(--line)}
 .principle{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:16px}
@@ -204,6 +210,8 @@ h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-
 .p-emoji{font-size:18px;line-height:1.5}
 .p-block p{font-size:15px;margin-bottom:10px}
 .p-block p:last-child{margin-bottom:0}
+.p-steps{font-size:15px;color:var(--text);margin:0 0 10px 20px;padding:0}
+.p-steps li{margin-bottom:6px;padding-left:4px}
 
 /* Personal */
 .personal-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start}
@@ -363,8 +371,16 @@ h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-
         <div class="about-text">
           <p>I started my career in finance — crunching numbers, building reports, and learning what makes a business tick from the inside out. Over a decade in wealth management and institutional investing gave me a deep understanding of financial rigour, data analysis, and commercial decision-making.</p>
           <p>But I wanted more than spreadsheets. I saw how operations, people, and processes could transform a business — so I made the leap.</p>
-          <p>I moved into a Head of Operations role at a fast-growing digital marketing agency, and within four years I'd been promoted twice, eventually leading group operations across the UK and Southeast Asia.</p>
-          <p>Along the way, I've restructured finance departments, built offshore teams from scratch, led M&amp;A due diligence, launched new revenue streams, and introduced AI-driven tools to modernise how teams work.</p>
+          <p>I moved into a Head of Operations role at a fast-growing digital marketing agency, and <strong class="hl hl-low">within four years</strong>:</p>
+          <ul class="about-list">
+            <li>I'd been promoted twice</li>
+            <li>Led group operations across the UK and Southeast Asia</li>
+            <li>Restructured finance departments</li>
+            <li>Built offshore teams from scratch, on the ground</li>
+            <li>Led M&amp;A due diligence &amp; integration</li>
+            <li>Launched new revenue streams</li>
+            <li>Introduced AI-driven tools to modernise how teams work</li>
+          </ul>
           <p>I'm at my best when I can walk into a business, understand what's really going on under the hood, and make it better.</p>
         </div>
         <div class="principles">
@@ -522,12 +538,14 @@ h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-
             <p>So I built one.</p>
           </div></div>
           <div class="p-block"><span class="p-emoji" aria-hidden="true">💡</span><div>
-            <p>The workflow runs like this: audio recordings go into NotebookLM for transcription, then into Claude for summarisation. From there, two things happen automatically. Claude updates a Notion page with the new summary, toggled alongside every previous one — so the full history is always there, clean and navigable. Simultaneously, a separate Notion database updates a live action tracker: every task, its urgency, due date, owner, and context, pulled directly from the transcript.</p>
-            <p>The intelligent part is what happens on the second upload, and the third, and every one after. It doesn't just add new items — it goes back through the existing database, checks what's changed based on the latest conversation, updates accordingly, and adds anything new.</p>
+            <p>The workflow runs like this:</p>
+            <ol class="p-steps">
+              <li>Audio recordings go into NotebookLM for transcription</li>
+              <li>Into Claude for summarisation.</li>
+              <li>From there, two things happen automatically: Claude updates a Notion page with the new summary, toggled alongside every previous one — so the full history is always there, clean and navigable. At the same time, a separate Notion database updates a live action tracker: every task, its urgency, due date, owner, and context, pulled directly from the transcript.</li>
+            </ol>
+            <p>The intelligent part happens on the second upload, the third, and every one after. It doesn't just add new items — it goes back through the existing database, checks what's changed based on the latest conversation, updates accordingly, and adds anything new.</p>
             <p>The result: a fully current, self-maintaining system that anyone could step into at any point, fully briefed, with no handover needed.</p>
-          </div></div>
-          <div class="p-block"><span class="p-emoji" aria-hidden="true">📝</span><div>
-            <p>Same instinct I bring to operations — understand the problem, build something that actually works, and make sure it doesn't depend on one person to function.</p>
           </div></div>
         </div>
       </article>
@@ -548,7 +566,7 @@ h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-
             <p>It works reliably every day. I'm still genuinely surprised no one had built it before.</p>
           </div></div>
           <div class="p-block"><span class="p-emoji" aria-hidden="true">📝</span><div>
-            <p>What I took from it: you don't need to know how to code to build something that solves a real problem. You need to think through the problem clearly, and know how to use the right tools to execute it.</p>
+            <p>What I took from it: you don't need to know how to code to build something that solves a real problem. You need to think through the problem clearly and know how to use the right tools to execute it.</p>
           </div></div>
         </div>
       </article>
@@ -593,11 +611,14 @@ h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-
 
 <footer class="footer">
   <div class="container footer-inner">
-    <span>© 2026 Vishal Shah. All rights reserved.</span>
+    <span>© <span id="year">2026</span> Vishal Shah. All rights reserved.</span>
   </div>
 </footer>
 
 <script>
+  // Footer year updates itself each new year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
   // Theme: System → Light → Dark cycle (same behaviour as the live site)
   const STATES = ['system', 'light', 'dark'];
   const themeToggle = document.getElementById('theme-toggle');
