@@ -1,456 +1,665 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>Vishal Shah | Operations Leader</title>
-    <meta name="description" content="Vishal Shah — Operations Director specialising in business transformation, financial excellence, and people and process optimisation.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Shah | Operations Leader</title>
+<meta name="description" content="Vishal Shah — Operations Director specialising in business transformation, financial excellence, and people and process optimisation.">
+<meta name="color-scheme" content="light dark">
 
-    <!-- Open Graph / Social Media Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Vishal Shah | Operations Leader">
-    <meta property="og:description" content="Operations Director specialising in business transformation, financial excellence, and people and process optimisation.">
-    <meta property="og:image" content="https://vishalcareer.com/og-image.png">
-    <meta property="og:url" content="https://vishalcareer.com">
+<!-- Open Graph / Social Media Preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishal Shah | Operations Leader">
+<meta property="og:description" content="Operations Director specialising in business transformation, financial excellence, and people and process optimisation.">
+<meta property="og:image" content="https://vishalcareer.com/og-image.png">
+<meta property="og:url" content="https://vishalcareer.com">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Vishal Shah | Operations Leader">
-    <meta name="twitter:description" content="Operations Director specialising in business transformation, financial excellence, and people and process optimisation.">
-    <meta name="twitter:image" content="https://vishalcareer.com/og-image.png">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vishal Shah | Operations Leader">
+<meta name="twitter:description" content="Operations Director specialising in business transformation, financial excellence, and people and process optimisation.">
+<meta name="twitter:image" content="https://vishalcareer.com/og-image.png">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var mode = (saved === 'light' || saved === 'dark') ? saved : 'system';
+    var theme = mode;
+    if (mode === 'system') theme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="headshot.jpg?v=3" as="image" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet"></noscript>
+<style>
+:root {
+  --ink:#030712; --text:#374151; --muted:#6B7280; --line:#E5E7EB; --line-strong:#D1D5DB;
+  --bg:#FFFFFF; --bg-soft:#F6F8FB; --chip:#F3F4F6;
+  --accent:#4A42F5; --accent-deep:#3B33D6; --accent-tint:#EEF0FF; --accent-line:#C9CCFB;
+  --glow:#FDE9CF; --success:#16A34A;
+  --shadow-card:0 24px 60px -30px rgba(3,7,18,.25);
+  --surface:#FFFFFF; --nav-bg:rgba(255,255,255,.9);
+  --highlight:#FCD34D;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#F3F4F6; --text:#C5CAD3; --muted:#9097A3; --line:#232733; --line-strong:#343948;
+  --bg:#0B0D12; --bg-soft:#11141B; --chip:#1B1F29;
+  --accent-deep:#A5A0FF; --accent-tint:rgba(124,118,255,.16); --accent-line:#433F8F;
+  --shadow-card:0 24px 60px -30px rgba(0,0,0,.85);
+  --surface:#151821; --nav-bg:rgba(11,13,18,.85);
+  --highlight:#E8B923;
+  color-scheme:dark;
+}
+/* Keep buttons the same indigo in both themes */
+[data-theme="dark"] .btn-primary,[data-theme="dark"] .nav-btn,[data-theme="dark"] .path-node:hover .path-icon{background:linear-gradient(#4A42F5,#3B33D6)}
+[data-theme="dark"] .hero::before{opacity:.12}
 
-    <!-- Critical CSS for instant first paint -->
-    <style>
-        :root{color-scheme:light;--color-bg:#FAFAFA;--color-text:#1A1A2E;--color-accent:#0D9488;--color-nav-bg:rgba(250,250,250,0.85);--nav-height:72px}
-        [data-theme="dark"]{color-scheme:dark;--color-bg:#0F1117;--color-text:#E8E8ED;--color-accent:#2DD4BF;--color-nav-bg:rgba(15,17,23,0.9)}
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--color-bg);color:var(--color-text)}
-        .nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--color-nav-bg);backdrop-filter:blur(12px);height:var(--nav-height)}
-        .hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-height)}
-        .headshot{width:100%;max-width:340px;height:auto;border-radius:20px;object-fit:cover;object-position:top center}
-    </style>
+/* Theme toggle */
+.theme-toggle{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:border-color .15s}
+.theme-toggle:hover{border-color:var(--line-strong)}
+.theme-toggle svg{display:none}
+[data-theme-mode="system"] .theme-toggle .icon-system,
+[data-theme-mode="light"] .theme-toggle .icon-sun,
+[data-theme-mode="dark"] .theme-toggle .icon-moon{display:block}
 
-    <!-- Inline theme init: runs before paint to avoid flash -->
-    <script>
-        (function() {
-            var saved = localStorage.getItem('theme');
-            var mode = (saved === 'light' || saved === 'dark') ? saved : 'system';
-            var theme = mode;
-            if (mode === 'system') {
-                theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.setAttribute('data-theme-mode', mode);
-        })();
-    </script>
+/* Hand-drawn highlighter underline under "perform." — box-decoration-break makes it follow line wraps */
+.hl{background-repeat:no-repeat;background-size:100% .28em;background-position:0 94%;padding-bottom:.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M6 15 C 70 9, 170 7, 294 10' stroke='%23FFD60A' stroke-width='13' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
+h1,h2,h3{color:var(--ink)}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.accent{color:var(--accent-deep);font-style:italic}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);line-height:1.4}
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+section{padding:96px 0}
+h2{font-size:clamp(30px,4vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.04em;max-width:760px}
+.section-head{margin-bottom:48px}
+.section-head .eyebrow{margin-bottom:12px}
 
-    <link rel="preload" href="headshot.jpg?v=2" as="image" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="styles.css?v=5">
+/* Buttons */
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:17px 24px;border-radius:14px;min-height:48px;background:linear-gradient(var(--accent),var(--accent-deep));color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 12px 30px -12px rgba(74,66,245,.85);transition:transform .15s ease,box-shadow .15s ease}
+.li-logo{flex-shrink:0}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 16px 34px -12px rgba(74,66,245,.95)}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:14px;min-height:48px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;transition:border-color .15s ease}
+.btn-secondary:hover{border-color:var(--ink)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-0.04em;font-size:18px;color:var(--ink);text-decoration:none}
+.wordmark-badge{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:11px;letter-spacing:-0.02em}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--text);transition:color .15s}
+.nav-links a:hover{color:var(--accent-deep)}
+.nav-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;min-height:40px;border-radius:6px;background:linear-gradient(var(--accent),var(--accent-deep));color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.nav-menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero::before{content:"";position:absolute;top:-220px;right:-200px;width:720px;height:620px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,var(--glow),rgba(253,233,207,.5) 45%,transparent)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,580px) minmax(0,420px);justify-content:space-between;align-items:start;gap:56px}
+.hero .eyebrow{font-size:15px;margin-bottom:20px}
+h1{font-size:clamp(44px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-0.05em;margin-bottom:24px}
+.lead{font-size:20px;line-height:1.55;color:var(--text);margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero-actions .btn-primary{flex:1 1 260px;max-width:300px}
+.status-chip{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 4px 14px rgba(3,7,18,.06)}
+.status-chip img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 18%}
+.status-chip small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.status-chip strong{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);line-height:1.3}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--success)}
+
+/* Framed feature card */
+.frame{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow-card)}
+.frame-inner{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+.frame-photo{width:100%;height:auto;aspect-ratio:340/400;object-fit:cover;object-position:top center;border-radius:10px;margin-bottom:22px}
+.frame-inner .eyebrow{font-size:12px;margin-bottom:6px}
+.frame-title{font-size:28px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;color:var(--ink);margin-bottom:4px}
+.frame-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat-tile{border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px}
+.stat-tile span{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);line-height:1.3;margin-bottom:6px}
+.stat-tile b{font-size:26px;font-weight:800;letter-spacing:-0.04em;color:var(--ink);line-height:1}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill-outline{font-size:12px;font-weight:500;color:var(--text);border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px;align-items:start}
+.about-text p{margin-bottom:18px;font-size:17px}
+.about-text p:first-child{font-size:20px;line-height:1.55;color:var(--ink)}
+.principles{border-top:1px solid var(--line)}
+.principle{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:16px}
+.principle svg{color:var(--ink);margin-top:3px}
+.principle h3{font-size:17px;font-weight:700;letter-spacing:-0.01em;margin-bottom:4px}
+.principle p{font-size:15px}
+
+/* Journey: industry path */
+.path{display:flex;align-items:flex-start;justify-content:center;margin:0 auto 64px;max-width:880px}
+.path-node{display:flex;flex-direction:column;align-items:center;text-align:center;width:210px;flex-shrink:0;cursor:default}
+.path-icon{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;color:var(--ink);background:var(--surface);margin-bottom:14px;transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s}
+.path-node:hover .path-icon{background:linear-gradient(var(--accent),var(--accent-deep));border-color:var(--accent);color:#fff;transform:scale(1.08);box-shadow:0 12px 26px -10px rgba(74,66,245,.75)}
+.path-label{font-weight:800;color:var(--ink);font-size:17px;line-height:1.3;letter-spacing:-0.01em}
+.path-years{font-size:14px;color:var(--muted);margin-top:2px}
+.path-caption{font-size:14px;line-height:1.45;color:var(--text);margin-top:8px;max-width:200px}
+.path-arrow{flex:1 1 auto;display:flex;align-items:center;gap:6px;color:var(--line-strong);margin-top:21px;min-width:40px}
+.path-arrow .ln{flex:1;height:2px;background:var(--line);border-radius:2px}
+
+/* Journey: timeline */
+.timeline{position:relative;max-width:880px;margin:0 auto;padding-left:44px;list-style:none}
+.timeline::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.t-item{position:relative;margin-bottom:20px}
+.t-item:last-child{margin-bottom:0}
+.t-dot{position:absolute;left:-44px;top:26px;width:24px;height:24px;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong);display:grid;place-items:center;transition:border-color .3s,box-shadow .3s}
+.t-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-strong);transition:background .3s,transform .3s}
+.t-card{border:1px solid var(--line);border-radius:14px;padding:24px 28px;background:var(--surface);transition:border-color .3s,box-shadow .3s}
+.t-item.active .t-dot,.t-item:hover .t-dot{border-color:var(--accent);box-shadow:0 0 0 6px var(--accent-tint)}
+.t-item.active .t-dot::after,.t-item:hover .t-dot::after{background:var(--accent);transform:scale(1.15)}
+.t-item.active .t-card,.t-item:hover .t-card{border-color:var(--accent-line);box-shadow:var(--shadow-card)}
+.t-date{display:inline-block;font-size:13px;font-weight:600;color:var(--accent-deep);background:var(--accent-tint);padding:4px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:.02em}
+.t-role{font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;margin-bottom:4px}
+.t-company{font-size:14px;color:var(--muted);margin-bottom:12px}
+.t-desc{font-size:15px}
+
+/* Impact */
+.impact{background:var(--bg-soft)}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.ledger-item{padding:28px 0;border-top:1px solid var(--line-strong)}
+.ledger-item .eyebrow{font-size:12px;margin-bottom:10px}
+.ledger-item h3{font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin-bottom:10px}
+.ledger-item p{font-size:15px}
+.ledger-item ol{font-size:15px;color:var(--text);margin:8px 0 0 20px;padding:0}
+.ledger-item ol li{margin-bottom:4px;padding-left:4px}
+
+/* AI */
+.ai-lead{font-size:20px;line-height:1.55;max-width:760px;margin-bottom:48px}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:48px}
+.ai-item{border-top:2px solid var(--ink);padding-top:20px}
+.ai-num{font-size:14px;font-weight:600;color:var(--muted);display:block;margin-bottom:12px}
+.ai-item h3{font-size:19px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px}
+.ai-item p{font-size:15px}
+.tools-label{font-size:13px;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:999px;font-size:13px;padding:6px 12px;color:var(--ink)}
+.chip-lg{font-size:15px;padding:9px 16px}
+
+/* Projects */
+.projects{background:var(--bg-soft)}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;padding:40px 0;border-top:1px solid var(--line-strong)}
+.project:last-child{border-bottom:1px solid var(--line-strong)}
+.p-date{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.p-title{font-size:23px;font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin-bottom:18px}
+.p-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.p-tools .chip{background:var(--surface);border:1px solid var(--line)}
+.p-block{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-bottom:16px}
+.p-block:last-child{margin-bottom:0}
+.p-emoji{font-size:18px;line-height:1.5}
+.p-block p{font-size:15px;margin-bottom:10px}
+.p-block p:last-child{margin-bottom:0}
+
+/* Personal */
+.personal-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start}
+.personal-grid > p{font-size:18px;line-height:1.6}
+
+/* CTA band */
+.cta-wrap{padding:0 0 96px}
+.cta-band{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:56px;text-align:center}
+.cta-band .eyebrow{margin-bottom:14px}
+.cta-band h2{font-size:clamp(32px,4.6vw,44px);line-height:1.05;letter-spacing:-0.045em;margin:0 auto 16px;max-width:720px}
+.cta-band p{max-width:640px;margin:0 auto 32px;font-size:17px}
+
+/* Footer */
+.back-top{text-align:center;margin:28px 0 8px}
+.back-top a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .15s ease,color .15s ease}
+.back-top a:hover{border-color:var(--accent);color:var(--accent-deep)}
+.footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--muted)}
+.footer-inner{display:flex;justify-content:center;text-align:center}
+.footer a{text-decoration:none;color:var(--muted)}
+.footer a:hover{color:var(--accent-deep)}
+
+/* Responsive */
+@media (max-width:1040px){
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:12px 0;min-height:44px}
+  .nav-menu{display:inline-flex}
+  .nav-right{gap:10px}
+}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero-grid > div{max-width:580px}
+  .hero-grid > div:last-child{max-width:420px}
+  .about-grid,.personal-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ai-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .project{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:760px){
+  .container{padding:0 16px}
+  section{padding:64px 0}
+  .hero{padding:40px 0 64px}
+  .cta-wrap{padding-bottom:64px}
+  .lead{font-size:18px}
+  .eyebrow{font-size:13px}
+  .hero .eyebrow{font-size:14px}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:12px 0;min-height:44px}
+  .nav-menu{display:inline-flex}
+  .nav-right{gap:10px}
+  .hero-actions .btn-primary{max-width:none}
+  .hero-actions .btn-secondary{flex:1 1 100%}
+  .stat-row{gap:8px}
+  .stat-tile{padding:10px 8px 8px}
+  .stat-tile b{font-size:21px}
+  .stat-tile span{font-size:10px}
+  .frame-inner{padding:18px}
+  .path{flex-direction:column;align-items:center}
+  .path-node{width:auto}
+  .path-caption{max-width:260px}
+  .path-arrow{flex:none;flex-direction:column;margin:10px 0 12px;min-width:0}
+  .path-arrow .ln{width:2px;height:14px;flex:none}
+  .path-arrow svg{transform:rotate(90deg)}
+  .timeline{padding-left:36px}
+  .timeline::before{left:9px}
+  .t-dot{left:-36px;width:20px;height:20px;top:24px}
+  .t-card{padding:20px}
+  .ledger{grid-template-columns:minmax(0,1fr)}
+  .project{padding:32px 0}
+  .cta-band{padding:40px 20px}
+}
+@media (max-width:400px){ .wordmark-text{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .btn-primary,.path-icon,.t-dot,.t-dot::after,.t-card{transition:none}
+  .btn-primary:hover,.path-node:hover .path-icon{transform:none}
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">VS</a>
-            <div class="nav-right">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Theme: system">
-                    <svg class="icon-system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 a9 9 0 0 1 0 18 z" fill="currentColor" stroke="none"/></svg>
-                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
-                <a href="#contact" class="nav-cta-mobile">Get in Touch</a>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#journey">Journey</a></li>
-                    <li><a href="#impact">Impact</a></li>
-                    <li><a href="#ai-tools">AI & Tools</a></li>
-                    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
-                </ul>
-            </div>
+
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="wordmark"><span class="wordmark-badge" aria-hidden="true">VS</span><span class="wordmark-text">Vishal Shah</span></a>
+    <div class="nav-right">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Theme: system">
+        <svg class="icon-system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#ai-tools">AI &amp; Tools</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+      <a class="nav-btn" href="https://www.linkedin.com/in/vishallink/" target="_blank" rel="noopener"><svg class="li-logo" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn</a>
+      <button class="nav-menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Operations &amp; Strategic Leader</p>
+        <h1>I help businesses <span class="accent">scale, transform,</span> and <span class="accent hl">perform.</span></h1>
+        <p class="lead">With over 15 years across finance, operations, and business transformation, I've led cross-functional teams, restructured departments, built offshore operations, and driven hundreds of thousands in savings. I bring a data-driven, people-first approach to every organisation I work with.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://www.linkedin.com/in/vishallink/" target="_blank" rel="noopener"><svg class="li-logo" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn →</a>
+          <a class="btn-secondary" href="#impact">See My Impact</a>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <p class="hero-eyebrow">Operations &amp; Strategic Leader</p>
-                <h1 class="hero-title">I help businesses <span class="text-accent">scale, transform,</span> and <span class="text-accent">perform.</span></h1>
-                <p class="hero-subtitle">With over 15 years across finance, operations, and business transformation, I've led cross-functional teams, restructured departments, built offshore operations, and driven hundreds of thousands in savings. I bring a data-driven, people-first approach to every organisation I work with.</p>
-                <div class="hero-buttons">
-                    <a href="#impact" class="btn btn-primary">See My Impact</a>
-                    <a href="#contact" class="btn btn-outline">Let's Talk</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">15+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">&pound;250K+</span>
-                        <span class="stat-label">Annual Savings Delivered</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">40+</span>
-                        <span class="stat-label">People Managed</span>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="headshot.jpg?v=2" alt="Vishal Shah — Operations Director" class="headshot" width="340" height="400" fetchpriority="high" decoding="async">
-            </div>
+        <div class="status-chip">
+          <img src="headshot.jpg?v=3" alt="" width="34" height="34">
+          <div>
+            <small>Vishal Shah · London</small>
+            <strong><span class="status-dot" aria-hidden="true"></span>Available for senior roles</strong>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">About Me</p>
-                <h2 class="section-title">From Finance Foundations to <span class="text-accent">Operational Leadership</span></h2>
+      <div>
+        <div class="frame">
+          <div class="frame-inner">
+            <img class="frame-photo" src="headshot.jpg?v=3" fetchpriority="high" alt="Vishal Shah smiling, wearing a black jumper against a lilac background" width="340" height="400">
+            <p class="eyebrow">Most recent role</p>
+            <h3 class="frame-title">Group Operations Director</h3>
+            <p class="frame-sub">Digital Marketing Group · London &amp; Southeast Asia</p>
+            <div class="stat-row">
+              <div class="stat-tile"><span>Years experience</span><b>15+</b></div>
+              <div class="stat-tile"><span>Annual savings</span><b>£250K+</b></div>
+              <div class="stat-tile"><span>People managed</span><b>40+</b></div>
             </div>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>I started my career in finance &mdash; crunching numbers, building reports, and learning what makes a business tick from the inside out. Over a decade in wealth management and institutional investing gave me a deep understanding of financial rigour, data analysis, and commercial decision-making.</p>
-                    <p>But I wanted more than spreadsheets. I saw how operations, people, and processes could transform a business &mdash; so I made the leap.</p>
-                    <p>I moved into a Head of Operations role at a fast-growing digital marketing agency, and within four years I'd been promoted twice, eventually leading group operations across the UK and Southeast Asia.</p>
-                    <p>Along the way, I've restructured finance departments, built offshore teams from scratch, led M&amp;A due diligence, launched new revenue streams, and introduced AI-driven tools to modernise how teams work.</p>
-                    <p>I'm at my best when I can walk into a business, understand what's really going on under the hood, and make it better.</p>
-                </div>
-                <div class="about-highlights">
-                    <div class="highlight-card fade-up">
-                        <div class="highlight-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </div>
-                        <h3>People-First Leader</h3>
-                        <p>I listen more than I talk. I've built, mentored, and restructured teams &mdash; and my hiring track record speaks for itself.</p>
-                    </div>
-                    <div class="highlight-card fade-up">
-                        <div class="highlight-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-                        </div>
-                        <h3>Data-Driven Decisions</h3>
-                        <p>Give me a spreadsheet and I'll give you a story. I use data to find root causes, challenge assumptions, and drive real outcomes.</p>
-                    </div>
-                    <div class="highlight-card fade-up">
-                        <div class="highlight-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                        </div>
-                        <h3>Systems Thinker</h3>
-                        <p>I look at businesses holistically &mdash; not just the symptom, but the root cause. I connect the dots across departments, data, and people.</p>
-                    </div>
-                </div>
+            <div class="pill-row">
+              <span class="pill-outline">Wealth Management</span>
+              <span class="pill-outline">Institutional Investment</span>
+              <span class="pill-outline">Digital Marketing</span>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Career Journey Timeline -->
-    <section class="journey" id="journey">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">Career Journey</p>
-                <h2 class="section-title">15 Years of <span class="text-accent">Growth &amp; Impact</span></h2>
-            </div>
-
-            <!-- Industry Path Visual -->
-            <div class="industry-path fade-up">
-                <div class="industry-track">
-                    <div class="industry-node">
-                        <div class="industry-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                        </div>
-                        <span class="industry-label">Wealth Management</span>
-                        <span class="industry-years">2010 &ndash; 2017</span>
-                    </div>
-                    <div class="industry-arrow">
-                        <div class="arrow-line"></div>
-                        <div class="arrow-head">
-                            <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"/></svg>
-                        </div>
-                        <div class="arrow-line"></div>
-                    </div>
-                    <div class="industry-node">
-                        <div class="industry-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                        </div>
-                        <span class="industry-label">Institutional Investment</span>
-                        <span class="industry-years">2018 &ndash; 2019</span>
-                    </div>
-                    <div class="industry-arrow">
-                        <div class="arrow-line"></div>
-                        <div class="arrow-head">
-                            <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"/></svg>
-                        </div>
-                        <div class="arrow-line"></div>
-                    </div>
-                    <div class="industry-node">
-                        <div class="industry-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        </div>
-                        <span class="industry-label">Digital Marketing</span>
-                        <span class="industry-years">2020 &ndash; 2025</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-line"></div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">2010 &ndash; 2015</span>
-                        <h3>Accounts Assistant &rarr; Management Accountant</h3>
-                        <p class="timeline-company">Wealth Management Group, London</p>
-                        <p>Started in finance, quickly progressed. Took on cost analysis projects that caught the CEO's attention. Hired my first team member. Built the commercial foundation that drives everything I do today.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">2015 &ndash; 2017</span>
-                        <h3>Management Accountant &rarr; Senior Finance Specialist</h3>
-                        <p class="timeline-company">Wealth Management Group, London</p>
-                        <p>Stepped up to lead bigger initiatives. Led the restructuring of a multi-million pound bonus framework with 89% stakeholder approval. Resolved a compliance breach securing &pound;1.5m in client remediation. Streamlined revenue recognition, saving two FTE days per month.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">2018 &ndash; 2019</span>
-                        <h3>Finance Analyst</h3>
-                        <p class="timeline-company">Institutional Investment Firm, London</p>
-                        <p>Shifted to institutional investing. Shortened month-end close by 30%. Led the offshoring of revenue operations to India. Developed management reporting packs for senior leadership.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">2019 &ndash; 2020</span>
-                        <h3>Consultant</h3>
-                        <p class="timeline-company">Freelance, London</p>
-                        <p>Delivered cost savings for a government agency through process redesign. Advised start-ups on go-to-market strategy. Built automated workflows. Earned certifications in digital marketing, analytics, and business strategy from Wharton, Google, and HubSpot.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">2020 &ndash; 2023</span>
-                        <h3>Head of Operations &rarr; Director of Operations</h3>
-                        <p class="timeline-company">Digital Marketing Group, London</p>
-                        <p>The career pivot. Joined a fast-scaling agency and built operational infrastructure from the ground up. Managed 6 department heads and 40+ indirect reports. Won Innovator of the Year in my first year. Developed KPI frameworks, progression systems, and hybrid working models. Promoted to Director of Operations.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">2023 &ndash; 2025</span>
-                        <h3>Director of Operations &rarr; Group Operations Director</h3>
-                        <p class="timeline-company">Digital Marketing Group, London &amp; Southeast Asia</p>
-                        <p>Promoted to lead group operations across UK and international offices. Oversaw HR, IT, Finance, Legal, Recruitment, Client Services, and Media. Built an offshore team from 1 to 10. Led M&amp;A due diligence across multiple countries. Delivered &pound;250K+ in annual savings.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item timeline-now fade-up">
-                    <div class="timeline-dot timeline-dot-now"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-year">Now</span>
-                        <h3>What's Next</h3>
-                        <p>I'm ready for my next challenge &mdash; an organisation where I can bring operational clarity, financial rigour, and a people-first mindset to drive real transformation.</p>
-                    </div>
-                </div>
-            </div>
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">About Me</p>
+        <h2>From Finance Foundations to <span class="accent">Operational Leadership</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I started my career in finance — crunching numbers, building reports, and learning what makes a business tick from the inside out. Over a decade in wealth management and institutional investing gave me a deep understanding of financial rigour, data analysis, and commercial decision-making.</p>
+          <p>But I wanted more than spreadsheets. I saw how operations, people, and processes could transform a business — so I made the leap.</p>
+          <p>I moved into a Head of Operations role at a fast-growing digital marketing agency, and within four years I'd been promoted twice, eventually leading group operations across the UK and Southeast Asia.</p>
+          <p>Along the way, I've restructured finance departments, built offshore teams from scratch, led M&amp;A due diligence, launched new revenue streams, and introduced AI-driven tools to modernise how teams work.</p>
+          <p>I'm at my best when I can walk into a business, understand what's really going on under the hood, and make it better.</p>
         </div>
-    </section>
-
-    <!-- Impact Section -->
-    <section class="impact" id="impact">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">Impact &amp; Results</p>
-                <h2 class="section-title">The Numbers <span class="text-accent">Speak for Themselves</span></h2>
-            </div>
-            <div class="impact-grid">
-                <div class="impact-card fade-up">
-                    <div class="impact-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    </div>
-                    <h3>&pound;250K+ Annual Savings</h3>
-                    <p class="impact-context">Cost Optimisation</p>
-                    <p>Delivered over a quarter of a million in annual savings through cost cutting, process redesign, smarter vendor negotiations, and operational restructuring &mdash; without sacrificing quality or morale.</p>
-                </div>
-                <div class="impact-card fade-up">
-                    <div class="impact-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <h3>Offshore Team: 0 &rarr; 10 in 6 Months</h3>
-                    <p class="impact-context">International Scaling</p>
-                    <p>Established an offshore hub from scratch in Southeast Asia, scaling to a fully operational team of 10, achieving &pound;100K+ in annualised savings while maintaining service quality.</p>
-                </div>
-                <div class="impact-card fade-up">
-                    <div class="impact-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                    </div>
-                    <h3>85% Recruitment Cost Reduction</h3>
-                    <p class="impact-context">Process Transformation</p>
-                    <p>Revamped the entire recruitment function by bringing it in-house and redesigning processes. Cut costs by 85%, improved hire calibration, and reduced staff turnover significantly.</p>
-                </div>
-                <div class="impact-card fade-up">
-                    <div class="impact-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                    </div>
-                    <h3>Finance Department Restructure</h3>
-                    <p class="impact-context">Operational Efficiency</p>
-                    <p>Restructured the finance function end-to-end, saving &pound;80K per annum and cutting monthly close time by 5 full business days. Created the company's first comprehensive financial dashboard for leadership.</p>
-                </div>
-                <div class="impact-card fade-up">
-                    <div class="impact-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    </div>
-                    <h3>Innovator of the Year</h3>
-                    <p class="impact-context">Recognition</p>
-                    <p>Won the company's Innovator of the Year award in my first year as Head of Operations &mdash; for introducing new systems, processes, and ways of working that transformed how the business operated.</p>
-                </div>
-                <div class="impact-card fade-up">
-                    <div class="impact-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                    </div>
-                    <h3>SEO Department Turnaround</h3>
-                    <p class="impact-context">Revenue Growth</p>
-                    <p>Stepped into an additional role leading the SEO department. Despite no prior direct SEO management, increased the department's gross margin by 10% within 9 months through better processes and team management.</p>
-                </div>
-            </div>
+        <div class="principles">
+          <div class="principle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div><h3>People-First Leader</h3><p>I listen more than I talk. I've built, mentored, and restructured teams — and my hiring track record speaks for itself.</p></div>
+          </div>
+          <div class="principle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            <div><h3>Data-Driven Decisions</h3><p>Give me a spreadsheet and I'll give you a story. I use data to find root causes, challenge assumptions, and drive real outcomes.</p></div>
+          </div>
+          <div class="principle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <div><h3>Systems Thinker</h3><p>I look at businesses holistically — not just the symptom, but the root cause. I connect the dots across departments, data, and people.</p></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- AI & Tools Section -->
-    <section class="ai-tools" id="ai-tools">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">AI &amp; Modern Tools</p>
-                <h2 class="section-title">Not Your Traditional <span class="text-accent">Ops Leader</span></h2>
-            </div>
-            <div class="ai-content">
-                <div class="ai-intro">
-                    <p>I believe operations leaders need to be at the forefront of how AI is reshaping the way we work. I don't just talk about AI &mdash; I use it daily to make better decisions, move faster, and build things that would have taken entire teams just a few years ago.</p>
-                </div>
-                <div class="ai-grid">
-                    <div class="ai-card fade-up">
-                        <div class="ai-card-number">01</div>
-                        <h3>AI-Assisted Decision Making</h3>
-                        <p>I use AI tools for research, data analysis, and strategic thinking. From market research to financial modelling &mdash; AI accelerates the quality and speed of operational decisions.</p>
-                    </div>
-                    <div class="ai-card fade-up">
-                        <div class="ai-card-number">02</div>
-                        <h3>Building with AI</h3>
-                        <p>I've built a personal website and a macOS application from scratch using AI tools &mdash; proving that operations leaders can leverage technology to create real, functional products without a development background.</p>
-                    </div>
-                    <div class="ai-card fade-up">
-                        <div class="ai-card-number">03</div>
-                        <h3>Operational AI Integration</h3>
-                        <p>From introducing AI to save time on client calls to building automated AI workflows, I look for practical, high-impact ways to bring AI into day-to-day operations &mdash; not for the sake of it, but because it works.</p>
-                    </div>
-                </div>
-                <div class="ai-tools-list">
-                    <span class="tool-tag">ChatGPT</span>
-                    <span class="tool-tag">Claude</span>
-                    <span class="tool-tag">Gemini</span>
-                    <span class="tool-tag">Perplexity</span>
-                    <span class="tool-tag">Copilot</span>
-                    <span class="tool-tag">GitHub</span>
-                    <span class="tool-tag">NotebookLM</span>
-                    <span class="tool-tag">Zapier</span>
-                    <span class="tool-tag">Notion</span>
-                    <span class="tool-tag">Monday.com</span>
-                    <span class="tool-tag">HubSpot</span>
-                    <span class="tool-tag">Excel</span>
-                    <span class="tool-tag">Active Collab</span>
-                    <span class="tool-tag">Xero</span>
-                    <span class="tool-tag">IRIS</span>
-                    <span class="tool-tag">MS Office</span>
-                    <span class="tool-tag">Google Workspace</span>
-                    <span class="tool-tag">Slack</span>
-                </div>
-            </div>
+  <!-- Journey -->
+  <section id="journey" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Career Journey</p>
+        <h2>15 Years of <span class="accent">Growth &amp; Impact</span></h2>
+      </div>
+
+      <div class="path">
+        <div class="path-node">
+          <div class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <span class="path-label">Wealth Management</span>
+          <span class="path-years">2010 – 2017</span>
+          <span class="path-caption">Where I learnt management accounts, market investing &amp; scaling a business from 7 to 9 figures</span>
         </div>
-    </section>
-
-    <!-- Outside of Work Section -->
-    <section class="personal" id="personal">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">Beyond the Office</p>
-                <h2 class="section-title">A Bit More <span class="text-accent">About Me</span></h2>
-            </div>
-            <div class="personal-content">
-                <p class="personal-intro">When I'm not optimising operations, most of my time is spent being a husband and dad. Beyond that, I'm genuinely curious about a lot of things &mdash; from how financial markets move to how technology is shaping the world around us.</p>
-                <div class="interests-grid">
-                    <div class="interest-item fade-up">
-                        <span class="interest-emoji" aria-hidden="true">&#128200;</span>
-                        <span>Personal Finance &amp; Investing</span>
-                    </div>
-                    <div class="interest-item fade-up">
-                        <span class="interest-emoji" aria-hidden="true">&#128187;</span>
-                        <span>Consumer Technology</span>
-                    </div>
-                    <div class="interest-item fade-up">
-                        <span class="interest-emoji" aria-hidden="true">&#128663;</span>
-                        <span>Cars</span>
-                    </div>
-                    <div class="interest-item fade-up">
-                        <span class="interest-emoji" aria-hidden="true">&#9992;&#65039;</span>
-                        <span>Travel &amp; Adventure</span>
-                    </div>
-                    <div class="interest-item fade-up">
-                        <span class="interest-emoji" aria-hidden="true">&#127947;&#65039;</span>
-                        <span>Gym &amp; Hiking</span>
-                    </div>
-                    <div class="interest-item fade-up">
-                        <span class="interest-emoji" aria-hidden="true">&#127934;</span>
-                        <span>Watching Tennis</span>
-                    </div>
-                </div>
-            </div>
+        <div class="path-arrow" aria-hidden="true"><span class="ln"></span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"/></svg><span class="ln"></span></div>
+        <div class="path-node">
+          <div class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="path-label">Institutional Investment</span>
+          <span class="path-years">2018 – 2019</span>
+          <span class="path-caption">Accuracy and diligence are key</span>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="contact-content">
-                <p class="section-eyebrow">Let's Connect</p>
-                <h2 class="contact-title">Interested in working together?</h2>
-                <p class="contact-text">I'm open to Operations Director, COO, Head of Operations, and Chief of Staff opportunities &mdash; as well as strategic consulting engagements, including fractional work. If you think I could bring value to your organisation, I'd love to hear from you.</p>
-                <a href="https://www.linkedin.com/in/vishallink/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-linkedin">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    Connect on LinkedIn
-                </a>
-            </div>
+        <div class="path-arrow" aria-hidden="true"><span class="ln"></span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"/></svg><span class="ln"></span></div>
+        <div class="path-node">
+          <div class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <span class="path-label">Digital Marketing</span>
+          <span class="path-years">2020 – 2025</span>
+          <span class="path-caption">Running and scaling the whole operation</span>
         </div>
-    </section>
+      </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Vishal Shah. All rights reserved.</p>
+      <ol class="timeline">
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">2010 – 2015</span>
+          <h3 class="t-role">Accounts Assistant → Management Accountant</h3>
+          <p class="t-company">Wealth Management Group, London</p>
+          <p class="t-desc">Started in finance, quickly progressed. Took on cost analysis projects that caught the CEO's attention. Hired my first team member. Built the commercial foundation that drives everything I do today.</p>
+        </div></li>
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">2015 – 2017</span>
+          <h3 class="t-role">Management Accountant → Senior Finance Specialist</h3>
+          <p class="t-company">Wealth Management Group, London</p>
+          <p class="t-desc">Stepped up to lead bigger initiatives. Led the restructuring of a multi-million pound bonus framework with 89% stakeholder approval. Resolved a compliance breach securing £1.5m in client remediation. Streamlined revenue recognition, saving two FTE days per month.</p>
+        </div></li>
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">2018 – 2019</span>
+          <h3 class="t-role">Finance Analyst</h3>
+          <p class="t-company">Institutional Investment Firm, London</p>
+          <p class="t-desc">Shifted to institutional investing. Shortened month-end close by 30%. Led the offshoring of revenue operations to India. Developed management reporting packs for senior leadership.</p>
+        </div></li>
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">2019 – 2020</span>
+          <h3 class="t-role">Consultant</h3>
+          <p class="t-company">Freelance, London</p>
+          <p class="t-desc">Delivered cost savings for a government agency through process redesign. Advised start-ups on go-to-market strategy. Built automated workflows. Earned certifications in digital marketing, analytics, and business strategy from Wharton, Google, and HubSpot.</p>
+        </div></li>
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">2020 – 2023</span>
+          <h3 class="t-role">Head of Operations → Director of Operations</h3>
+          <p class="t-company">Digital Marketing Group, London</p>
+          <p class="t-desc">The career pivot. Joined a fast-scaling agency and built operational infrastructure from the ground up. Managed 6 department heads and 40+ indirect reports. Won Innovator of the Year in my first year. Developed KPI frameworks, progression systems, and hybrid working models. Promoted to Director of Operations.</p>
+        </div></li>
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">2023 – 2025</span>
+          <h3 class="t-role">Director of Operations → Group Operations Director</h3>
+          <p class="t-company">Digital Marketing Group, London &amp; Southeast Asia</p>
+          <p class="t-desc">Promoted to lead group operations across UK and international offices. Oversaw HR, IT, Finance, Legal, Recruitment, Client Services, and Media. Built an offshore team from 1 to 10. Led M&amp;A due diligence across multiple countries. Delivered £250K+ in annual savings.</p>
+        </div></li>
+        <li class="t-item"><span class="t-dot" aria-hidden="true"></span><div class="t-card">
+          <span class="t-date">Now</span>
+          <h3 class="t-role">What's Next</h3>
+          <p class="t-desc">I'm ready for my next challenge — an organisation where I can bring operational clarity, financial rigour, and a people-first mindset to drive real transformation.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="impact" id="impact">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Impact &amp; Results</p>
+        <h2>The Numbers <span class="accent">Speak for Themselves</span></h2>
+      </div>
+      <div class="ledger">
+        <div class="ledger-item"><p class="eyebrow">Client Retention</p><h3>Revenue Churn: 8% → 3%</h3><p>Cut revenue churn from 8% to 3% over two years, against an industry norm of around 10%. Four parts:</p><ol><li>Clear, relevant &amp; clean data point tracking</li><li>Created a client onboarding process involving all relevant departments</li><li>Traffic light system to stop client issues in their tracks</li><li>Client feedback system</li></ol></div>
+        <div class="ledger-item"><p class="eyebrow">Cost Optimisation</p><h3>£250K+ Annual Savings</h3><p>Delivered over a quarter of a million in annual savings through cost cutting, process redesign, smarter vendor negotiations, and operational restructuring — without sacrificing quality or morale.</p></div>
+        <div class="ledger-item"><p class="eyebrow">International Scaling</p><h3>Offshore Team: 0 → 10 in 6 Months</h3><p>Established an offshore hub from scratch in Southeast Asia, scaling to a fully operational team of 10, achieving £100K+ in annualised savings while maintaining service quality.</p></div>
+        <div class="ledger-item"><p class="eyebrow">Hiring &amp; Team Performance</p><h3>35% Recruitment Cost Reduction &amp; Process Change</h3><p>Revamped the entire recruitment function by bringing it in-house and redesigning processes. Improved hire calibration and significantly reduced staff turnover. Added a hiring scorecard for every role and turned what our strongest people were already doing into an onboarding manual.</p></div>
+        <div class="ledger-item"><p class="eyebrow">Operational Efficiency</p><h3>Finance Department Restructure</h3><p>Restructured the finance function end-to-end, saving £80K per annum and cutting monthly close time by 5 full business days. Replaced long, late management accounts with the company's first interactive financial dashboard — giving department heads four years of history for the first time, and leading the CEO to move financial oversight to me.</p></div>
+        <div class="ledger-item"><p class="eyebrow">Client Relationships</p><h3>Disputes Resolved &amp; Early Warning System Implemented</h3><p>When I arrived, several clients were heading towards legal action. I spoke to each of them personally; all of them dropped it and we parted on good terms. I then introduced a traffic-light rating after every monthly client call, so a client turning amber gets picked up early.</p></div>
+        <div class="ledger-item"><p class="eyebrow">Recognition</p><h3>Innovator of the Year</h3><p>Won the company's Innovator of the Year award in my first year as Head of Operations — for introducing new systems, processes, and ways of working that transformed how the business operated.</p></div>
+        <div class="ledger-item"><p class="eyebrow">Revenue Growth</p><h3>SEO Department Turnaround</h3><p>Stepped into an additional role leading the SEO department. Despite no prior direct SEO management, increased the department's gross margin by 10% within 9 months through better processes and team management.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI & Tools -->
+  <section id="ai-tools">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">AI &amp; Modern Tools</p>
+        <h2>Not Your Traditional <span class="accent">Ops Leader</span></h2>
+      </div>
+      <p class="ai-lead">I believe operations leaders need to be at the forefront of how AI is reshaping the way we work. I don't just talk about AI — I use it daily to make better decisions, move faster, and build things that would have taken entire teams just a few years ago.</p>
+      <div class="ai-grid">
+        <div class="ai-item"><span class="ai-num">01</span><h3>AI-Assisted Decision Making</h3><p>I use AI tools for research, data analysis, and strategic thinking. From market research to financial modelling — AI accelerates the quality and speed of operational decisions.</p></div>
+        <div class="ai-item"><span class="ai-num">02</span><h3>Building with AI</h3><p>I've built a personal website and a macOS application from scratch using AI tools — proving that operations leaders can leverage technology to create real, functional products without a development background.</p></div>
+        <div class="ai-item"><span class="ai-num">03</span><h3>Operational AI Integration</h3><p>From introducing AI to save time on client calls to building automated AI workflows, I look for practical, high-impact ways to bring AI into day-to-day operations — not for the sake of it, but because it works.</p></div>
+      </div>
+      <p class="tools-label">Tools I use</p>
+      <div class="chips">
+        <span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Perplexity</span><span class="chip">Copilot</span><span class="chip">GitHub</span><span class="chip">NotebookLM</span><span class="chip">Zapier</span><span class="chip">Notion</span><span class="chip">Monday.com</span><span class="chip">HubSpot</span><span class="chip">Excel</span><span class="chip">Active Collab</span><span class="chip">Xero</span><span class="chip">IRIS</span><span class="chip">MS Office</span><span class="chip">Google Workspace</span><span class="chip">Slack</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Projects</p>
+        <h2>Things I've <span class="accent">Built with AI</span></h2>
+      </div>
+
+      <article class="project">
+        <div>
+          <p class="p-date">May 2026</p>
+          <h3 class="p-title">I built an AI-powered coordination system because the alternative was keeping it all in my head</h3>
+          <div class="p-tools"><span aria-hidden="true">🧰</span><span class="chip">NotebookLM</span><span class="chip">Claude</span><span class="chip">Notion</span></div>
         </div>
-    </footer>
+        <div>
+          <div class="p-block"><span class="p-emoji" aria-hidden="true">❓</span><div>
+            <p>I had a complex, multi-stakeholder coordination challenge with a lot of moving parts — multiple people involved, information coming in constantly, and no reliable system to keep everything aligned without it all living in my head.</p>
+            <p>So I built one.</p>
+          </div></div>
+          <div class="p-block"><span class="p-emoji" aria-hidden="true">💡</span><div>
+            <p>The workflow runs like this: audio recordings go into NotebookLM for transcription, then into Claude for summarisation. From there, two things happen automatically. Claude updates a Notion page with the new summary, toggled alongside every previous one — so the full history is always there, clean and navigable. Simultaneously, a separate Notion database updates a live action tracker: every task, its urgency, due date, owner, and context, pulled directly from the transcript.</p>
+            <p>The intelligent part is what happens on the second upload, and the third, and every one after. It doesn't just add new items — it goes back through the existing database, checks what's changed based on the latest conversation, updates accordingly, and adds anything new.</p>
+            <p>The result: a fully current, self-maintaining system that anyone could step into at any point, fully briefed, with no handover needed.</p>
+          </div></div>
+          <div class="p-block"><span class="p-emoji" aria-hidden="true">📝</span><div>
+            <p>Same instinct I bring to operations — understand the problem, build something that actually works, and make sure it doesn't depend on one person to function.</p>
+          </div></div>
+        </div>
+      </article>
 
-    <script src="script.js?v=3" defer></script>
+      <article class="project">
+        <div>
+          <p class="p-date">February 2026</p>
+          <h3 class="p-title">Built a macOS tool that didn't exist — because I needed it and couldn't find it anywhere</h3>
+          <div class="p-tools"><span aria-hidden="true">🧰</span><span class="chip">Claude</span><span class="chip">GitHub</span></div>
+        </div>
+        <div>
+          <div class="p-block"><span class="p-emoji" aria-hidden="true">❓</span><div>
+            <p>I kept running into a small but persistent annoyance: working at night, I'd dim my screen and then have to manually adjust my keyboard brightness separately. Every time.</p>
+            <p>I checked the App Store. Nothing existed that did what I wanted.</p>
+          </div></div>
+          <div class="p-block"><span class="p-emoji" aria-hidden="true">💡</span><div>
+            <p>So I built it — despite having no coding background. Using Claude to generate and iterate the code, and GitHub to manage version control, I created a macOS menu bar tool that automatically adjusts keyboard brightness based on your screen brightness. You define your own rules across multiple thresholds: if screen hits X, keyboard goes to Y. Full customisation, and an option to launch at startup.</p>
+            <p>It works reliably every day. I'm still genuinely surprised no one had built it before.</p>
+          </div></div>
+          <div class="p-block"><span class="p-emoji" aria-hidden="true">📝</span><div>
+            <p>What I took from it: you don't need to know how to code to build something that solves a real problem. You need to think through the problem clearly, and know how to use the right tools to execute it.</p>
+          </div></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Personal -->
+  <section id="personal">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Beyond the Office</p>
+        <h2>A Bit More <span class="accent">About Me</span></h2>
+      </div>
+      <div class="personal-grid">
+        <p>When I'm not optimising operations, most of my time is spent being a husband and dad. Beyond that, I'm genuinely curious about a lot of things — from how financial markets move to how technology is shaping the world around us.</p>
+        <div class="chips">
+          <span class="chip chip-lg"><span aria-hidden="true">📈</span> Personal Finance &amp; Investing</span>
+          <span class="chip chip-lg"><span aria-hidden="true">💻</span> Consumer Technology</span>
+          <span class="chip chip-lg"><span aria-hidden="true">🚗</span> Cars</span>
+          <span class="chip chip-lg"><span aria-hidden="true">✈️</span> Travel &amp; Adventure</span>
+          <span class="chip chip-lg"><span aria-hidden="true">🏋️</span> Gym &amp; Hiking</span>
+          <span class="chip chip-lg"><span aria-hidden="true">🎾</span> Watching Tennis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <div class="cta-wrap" id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <p class="eyebrow">Let's Connect</p>
+        <h2>Interested in working together?</h2>
+        <p>I'm open to Operations Director, COO, Head of Operations, and Chief of Staff opportunities — as well as strategic consulting engagements, including fractional work. If you think I could bring value to your organisation, I'd love to hear from you.</p>
+        <a class="btn-primary" href="https://www.linkedin.com/in/vishallink/" target="_blank" rel="noopener"><svg class="li-logo" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn →</a>
+      </div>
+      <p class="back-top"><a href="#top">Back to top <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 Vishal Shah. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  // Theme: System → Light → Dark cycle (same behaviour as the live site)
+  const STATES = ['system', 'light', 'dark'];
+  const themeToggle = document.getElementById('theme-toggle');
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const resolve = mode => mode === 'system' ? (mq.matches ? 'dark' : 'light') : mode;
+  function applyMode(mode) {
+    const root = document.documentElement;
+    root.setAttribute('data-theme-mode', mode);
+    root.setAttribute('data-theme', resolve(mode));
+    const next = STATES[(STATES.indexOf(mode) + 1) % STATES.length];
+    const label = `Theme: ${mode} — click for ${next}`;
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+    try { mode === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', mode); } catch (e) {}
+  }
+  applyMode(document.documentElement.getAttribute('data-theme-mode') || 'system');
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme-mode');
+    applyMode(STATES[(STATES.indexOf(current) + 1) % STATES.length]);
+  });
+  mq.addEventListener('change', () => {
+    if (document.documentElement.getAttribute('data-theme-mode') === 'system') {
+      document.documentElement.setAttribute('data-theme', resolve('system'));
+    }
+  });
+
+  const nav = document.getElementById('nav');
+  const menu = document.getElementById('nav-menu');
+  const links = document.getElementById('nav-links');
+
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  menu.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open);
+  });
+
+  // Smooth scroll to sections, allowing for the sticky nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = id === '#top' ? null : document.querySelector(id);
+      if (id !== '#top' && !target) return;
+      e.preventDefault();
+      links.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+      const y = target ? target.getBoundingClientRect().top + scrollY - nav.offsetHeight - 8 : 0;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  // Light up the timeline dot for the role in the middle of the screen
+  const items = [...document.querySelectorAll('.t-item')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        items.forEach(i => i.classList.remove('active'));
+        en.target.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  items.forEach(i => io.observe(i));
+</script>
 </body>
 </html>
